@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">▤</span> Server Console</a>
+    <nav aria-label="Dashboard">
+      <a href="#overview"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#inventory"><span aria-hidden="true">▤</span> Inventory</a>
+      <a href="#activity"><span aria-hidden="true">◷</span> Activity</a>
+    </nav>
+    <button id="access" class="secondary access">API access</button>
+  </aside>
+  <main id="overview">
+    <header class="heading">
+      <div><h1>Infrastructure overview</h1><p>Manage your server inventory and monitor the dashboard host.</p></div>
+      <button id="add" class="primary" disabled>＋ Add server</button>
+    </header>
+    <p id="feedback" role="status" hidden></p>
+    <section class="host" aria-labelledby="host-title">
+      <div class="host-heading"><div><h2 id="host-title">Dashboard host</h2><p id="hostname">Connecting…</p></div><span id="connection" class="connection">Connecting</span></div>
+      <dl class="host-metrics">
+        <div><dt>CPU usage</dt><dd id="cpu">—</dd></div>
+        <div><dt>Memory usage</dt><dd id="memory">—</dd></div>
+        <div><dt>System uptime</dt><dd id="uptime">—</dd></div>
+      </dl>
+    </section>
+    <dl class="stats" aria-label="Inventory totals">
+      <div><dt>Total servers</dt><dd id="total">—</dd></div>
+      <div><dt><span class="dot online"></span> Online</dt><dd id="online">—</dd></div>
+      <div><dt><span class="dot degraded"></span> Degraded</dt><dd id="degraded">—</dd></div>
+      <div><dt><span class="dot offline"></span> Offline</dt><dd id="offline">—</dd></div>
+    </dl>
+    <section id="inventory" class="panel">
+      <header class="section-heading"><div><h2>Server inventory</h2><p>Track hosts, environments, and operator-set status.</p></div>
+        <div class="filters"><input id="search" type="search" placeholder="Search servers…" aria-label="Search servers">
+          <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>Online</option><option>Degraded</option><option>Offline</option></select></div>
+      </header>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Server</th><th scope="col">Environment</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col">Actions</th></tr></thead><tbody id="servers"></tbody></table></div>
+      <p id="empty" class="empty">Loading inventory…</p>
+    </section>
+    <section id="activity" class="panel">
+      <header class="section-heading"><div><h2>Recent activity</h2><p>Changes to your server inventory.</p></div></header>
+      <ul id="events" class="events"></ul>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="server-form">
+      <h2 id="editor-title">Add server</h2>
+      <label>Name <input name="name" maxlength="60" required placeholder="api-primary"></label>
+      <label>Address <input name="address" maxlength="255" required placeholder="api.example.com"></label>
+      <label>Environment <select name="environment"><option value="PRODUCTION">Production</option><option value="STAGING">Staging</option><option value="DEVELOPMENT">Development</option></select></label>
+      <label>Status <select name="status"><option value="ONLINE">Online</option><option value="DEGRADED">Degraded</option><option value="OFFLINE">Offline</option></select></label>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button type="button" class="secondary cancel">Cancel</button><button class="primary">Save server</button></footer>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form id="remove-form">
+      <h2 id="remove-title">Remove server?</h2><p id="remove-description"></p>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button type="button" class="secondary cancel">Cancel</button><button class="danger">Remove server</button></footer>
+    </form>
+  </dialog>
+  <dialog id="access-dialog" aria-labelledby="access-title">
+    <form id="access-form">
+      <h2 id="access-title">API access</h2><p>Enter the admin token if the dashboard requires one.</p>
+      <label>Admin token <input name="token" type="password" autocomplete="off"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button type="button" class="secondary cancel">Cancel</button><button class="primary">Connect</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

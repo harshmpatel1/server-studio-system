@@ -1,0 +1,28 @@
+enum Status { ONLINE DEGRADED OFFLINE }
+enum Environment { PRODUCTION STAGING DEVELOPMENT }
+type Server {
+  id: ID!
+  name: String!
+  address: String!
+  environment: Environment!
+  status: Status!
+  updatedAt: String!
+}
+input ServerInput {
+  name: String!
+  address: String!
+  environment: Environment!
+  status: Status!
+}
+type Activity { id: ID!, action: String!, serverName: String!, at: String! }
+type Metrics { hostname: String!, cpu: Int!, memory: Int!, uptimeSeconds: Float! }
+type Query {
+  servers: [Server!]!
+  activity: [Activity!]!
+  hostMetrics: Metrics!
+}
+type Mutation {
+  addServer(input: ServerInput!): Server!
+  updateServer(id: ID!, input: ServerInput!): Server!
+  removeServer(id: ID!): ID!
+}
